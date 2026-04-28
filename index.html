@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading My App...</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #ffffff; }
+        iframe { border: none; width: 100%; height: 100%; display: block; }
+    </style>
+</head>
+<body>
+
+    <iframe id="google-leave-web-app" src=""></iframe>
+
+    <script>
+        // 1. YOUR GOOGLE SCRIPT URL (Replace this with your actual /exec URL)
+        const googleBaseUrl = "https://script.google.com/macros/s/AKfycbxbCtD24ba9pFgbHMu7mrw9vtLZb8coh3lqoBoZms3JpRKQg-Jje9X-EHmuM2V6gvlEAA/exec";
+
+        // 2. GET PARAMETERS FROM THE CURRENT BROWSER URL
+        // This gets everything from the "?" onwards (e.g., ?id=123&name=test)
+        const urlParams = window.location.search;
+
+        // 3. COMBINE THEM AND INJECT INTO THE IFRAME
+        const finalUrl = googleBaseUrl + urlParams;
+        document.getElementById('google-leave-web-app').src = finalUrl;
+    </script>
+    
+</body>
+</html>
